@@ -81,8 +81,16 @@ public abstract class BasePage {
 
     protected long calls() { return ((Number) ((JavascriptExecutor) driver).executeScript("return window.qalab.calls()")).longValue(); }
 
-    public void go(String path) { driver.get(Config.baseUrl() + path); }
+    public void go(String path) { driver.get(Config.baseUrl() + path); pausa(); }
 
     @SuppressWarnings("unchecked")
     protected <T> T js(String script, Object... args) { return (T) ((JavascriptExecutor) driver).executeScript(script, args); }
+
+    private void pausa() {
+        try {
+            Thread.sleep(1000); // 800 milisegundos (0.8 segundos)
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
 }

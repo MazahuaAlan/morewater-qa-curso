@@ -27,7 +27,7 @@ public final class DriverFactory {
 
     public static WebDriver create() {
         ChromeOptions options = new ChromeOptions();
-        if (Config.headless()) options.addArguments("--headless=new");
+       // if (Config.headless()) options.addArguments("--headless=new");
         options.addArguments("--window-size=1280,900", "--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu");
         if (!Config.chromeBinary().isBlank()) options.setBinary(Config.chromeBinary());
         try {
