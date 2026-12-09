@@ -31,5 +31,5 @@ public class PaginaDePago extends BasePage {
         click("air-pay");
         return new PaginaDeConfirmacion(driver);
     }
-|
+
 }
