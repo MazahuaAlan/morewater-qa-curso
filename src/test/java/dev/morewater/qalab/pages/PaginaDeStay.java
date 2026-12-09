@@ -1,6 +1,5 @@
 package dev.morewater.qalab.pages;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class PaginaDeStay extends BasePage {

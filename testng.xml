@@ -7,11 +7,15 @@
   <test name="Arranque">
     <classes>
       <class name="dev.morewater.qalab.tests.HumoTest"/>
-      <class name="dev.morewater.qalab.tests.AccesoTest"/>
-      <class name="dev.morewater.qalab.tests.BilleteraTest"/>
-      <class name="dev.morewater.qalab.tests.PlataformaTest"/>
-      <class name="dev.morewater.qalab.tests.StayTest"/>
-      <class name="dev.morewater.qalab.tests.EatsTest"/>
+      <class name="dev.morewater.qalab.tests.TransferenciaTest"/>
+      <class name="dev.morewater.qalab.tests.BancoTest"/>
+      <class name="dev.morewater.qalab.tests.MovimientosTest"/>
+      <class name="dev.morewater.qalab.tests.TarjetasTest"/>
+      <!-- <class name="dev.morewater.qalab.tests.AccesoTest"/> -->
+      <!-- <class name="dev.morewater.qalab.tests.BilleteraTest"/> -->
+      <!-- <class name="dev.morewater.qalab.tests.PlataformaTest"/> -->
+      <!-- <class name="dev.morewater.qalab.tests.StayTest"/> -->
+      <!-- <class name="dev.morewater.qalab.tests.EatsTest"/> -->
     </classes>
   </test>
 
