@@ -12,7 +12,7 @@ public class PaginaDeConfirmacion extends BasePage {
         return text("air-booking-code"); 
     }
     //lee el total cobrado 
-    public long Total() { 
+    public long total() { 
         return cents(text("air-sum-total")); 
     }
     //Aqui se saca el apellido del pasajero

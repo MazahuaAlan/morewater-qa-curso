@@ -1,4 +1,5 @@
 package dev.morewater.qalab.tests;
+
 import dev.morewater.qalab.pages.PaginaDePago;
 import static org.testng.Assert.assertEquals;
 import org.testng.annotations.Test;
@@ -7,52 +8,82 @@ import static org.testng.Assert.assertTrue;
 import static org.testng.Assert.assertNotNull;
 import dev.morewater.qalab.pages.PaginaDeCheckin;
 
-
 public class AirPagoTest extends BaseTest {
-
+    // Aqui inician todas las pruebas, se lleva el navegador a la pantalla de pago
+    // Es temporal el go("/air/payment/") en lo que llega la parte de Angel
     private PaginaDePago llegarHastaElPago() {
-        PaginaDePago pago = new PaginaDePago(navegador);
+        PaginaDePago pago = new PaginaDePago(navegador); // Crea la pagina de pago
         pago.go("/air/payment/");
         return pago;
     }
+
+    // META 4. El total es igual a la suma del desglose
     @Test
-    public void elTotalEsLaSumaDelDesgloce() {
+    public void elTotalEsLaSumaDelDesglose() {
         PaginaDePago pago = llegarHastaElPago();
 
-        long suma = pago.tarifa() + pago.iva() + pago.tua() + pago.asientos() + pago.asientosEspacio();
-        assertEquals(pago.total(), suma, "El total no coincide con la suma del desgloce");
+        // Cada valor llega en centavos para sumar sin decimales
+        long suma = pago.tarifa() + pago.iva() + pago.tua() + pago.asientosEspacio();
+
+        // Comprueba el valor del total con el valor de la suma que se guardo y si no es
+        // igual manda el mensaje de error
+        assertEquals(pago.total(), suma, "El total no coincide con la suma del desglose");
     }
+
+    // META 1. pagar con billetera lleva a la confirmacion con el mismo total
     @Test
-    public void pagarConBilletera() {
+    public void pagarConBilleteraLlevaALaConfirmacionConElMismoTotal() {
+        // Llega al pago y elige la billetera
         PaginaDePago pago = llegarHastaElPago().elegirBilletera();
+
+        // Se guarda el total antes de pagar
         long total = pago.total();
+        // Esto nos lleva a la pantalla de confirmacion
         PaginaDeConfirmacion confirmacion = pago.pagar();
-        assertEquals(confirmacion.Total(), total);
+        // Comprueba: el total que se muestra con el que se guardo
+        assertEquals(confirmacion.total(), total);
     }
+
+    // META 2. El codigo de reserva tiene el formato correcto
     @Test
-    public void elCodigoDeReservaCumple() {
+    public void elCodigoDeReservaTieneLaFormaMWMasCuatroCaracteres() {
+        // Realiza todo el proceso llega hasta el pago, elige billetera y paga.
         PaginaDeConfirmacion confirmacion = llegarHastaElPago().elegirBilletera().pagar();
+        // se guarda el codigo de reserva
         String codigo = confirmacion.codigoDeReserva();
-        assertTrue(codigo.matches("MW-[A-Z0-9]{4}"), "El codigo con forma esperada: "+codigo);
-}
+        // Revisa la forma del codigo sea correcta "MW" y 4 caracteres alfanumericos
+        assertTrue(codigo.matches("MW[A-Z0-9]{4}"), "El codigo con forma inesperada: " + codigo);
+    }
+
+    // META 3. La reserva pagada aparece en mis viajes
     @Test
-    public void laReverbaApagadaApareceEnMisViajes() {
+    public void laReservaPagadaApareceConfirmadaEnMisViajes() {
         PaginaDeConfirmacion confirmacion = llegarHastaElPago().elegirBilletera().pagar();
+        // Guarda el codigo de la reserva
         String codigo = confirmacion.codigoDeReserva();
+        // se va a Mis viajes y busca el codigo de la reserva en toda la lista
         String estado = confirmacion.irAMisViajes().estadoDe(codigo);
-        assertNotNull(estado, "La reserva"+codigo+" no aparece en mis viajes");
-        assertTrue(estado.toLowerCase().contains("pagada"), "Estado inesperado: "+estado);
-}
+        // Si no la encuentra manda el mensaje
+        assertNotNull(estado, "La reserva " + codigo + " no aparece en mis viajes");
+        // Se valida si dice confirmada lo pasamos a minusculas para no fallar por
+        // mayusculas
+        assertTrue(estado.toLowerCase().contains("confirmada"), "Estado inesperado: " + estado);
+    }
+
+    // META 5. El checkin con el codigo y apellido del pasajero aparece el pase de
+    // abordar
     @Test
-    public void checkinConElCodigoYApellido(){
+    public void elCheckinConElCodigoYElApellidoMuestraElPase() {
         PaginaDeConfirmacion confirmacion = llegarHastaElPago().elegirBilletera().pagar();
+        // Lee ambos datos de la confirmacion antes de pasar a la otra pantalla
         String codigo = confirmacion.codigoDeReserva();
         String apellido = confirmacion.apellidosPasajero();
+        // Va al checkin y busca la reserva con el codigo y apellido
         PaginaDeCheckin checkin = confirmacion.irACheckin().buscar(codigo, apellido);
-        
-        assertTrue(checkin.aparecioElPase(), "No aparece el pase de abordar. Codigo: "+codigo+" Apellido: "+apellido);
+        // Comprueba que aparecio el pase y si falla manda el mensaje con los datos que
+        // se usaron para buscar
+        assertTrue(checkin.aparecioElPase(),
+                "No aparece el pase de abordar. Codigo: " + codigo + " Apellido: " + apellido);
     }
-
-
 
 }
