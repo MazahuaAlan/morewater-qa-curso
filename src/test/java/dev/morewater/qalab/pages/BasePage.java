@@ -36,27 +36,31 @@ public abstract class BasePage {
     protected WebElement visible(By localizador) { return wait.until(ExpectedConditions.visibilityOfElementLocated(localizador)); }
 
     protected WebElement visible(String dataTest) { return visible(t(dataTest)); }
-
-    protected void click(By localizador) { wait.until(ExpectedConditions.elementToBeClickable(localizador)).click(); }
-
-    protected void click(String dataTest) { click(t(dataTest)); }
-
+    //pausa
+    protected void click(By localizador) { wait.until(ExpectedConditions.elementToBeClickable(localizador)).click(); pausa(); }
+    //pausa
+    protected void click(String dataTest) { click(t(dataTest)); pausa(); }
+    //pausa
     protected void type(String dataTest, String text) {
         WebElement el = visible(dataTest);
         el.clear();
         el.sendKeys(text);
+        pausa();
     }
 
     /**
      * Un &lt;input type="date"&gt; depende del idioma del navegador al teclear (mm/dd vs dd/mm). Para no depender de eso se asigna el valor
      * ISO con el setter nativo y se dispara el evento que React escucha.
      */
+
+    //pausa
     protected void setDate(String dataTest, String isoDate) {
         js("const s = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; s.call(arguments[0], arguments[1]);"
                 + "arguments[0].dispatchEvent(new Event('input', {bubbles: true}));", visible(dataTest), isoDate);
+        pausa();
     }
-
-    protected void select(String dataTest, String value) { new Select(visible(dataTest)).selectByValue(value); }
+   //pausa
+    protected void select(String dataTest, String value) { new Select(visible(dataTest)).selectByValue(value); pausa(); }
 
     protected String text(By localizador) { return visible(localizador).getText().trim(); }
 
@@ -67,9 +71,9 @@ public abstract class BasePage {
     protected boolean present(String dataTest) { return present(t(dataTest)); }
 
     /** Cuantos elementos hay. Sirve para contar filas, mosaicos o resultados. */
-    protected int cuantos(By localizador) { return driver.findElements(localizador).size(); }
+    protected int cuantos(By localizador) { pausa(); return driver.findElements(localizador).size(); }
 
-    protected int cuantos(String dataTest) { return cuantos(t(dataTest)); }
+    protected int cuantos(String dataTest) { pausa(); return cuantos(t(dataTest));  }
 
     /** Dinero en pesos â†’ centavos ("$1,234.50" â†’ 123450). */
     public static long cents(String money) { return Math.round(Double.parseDouble(money.replaceAll("[^0-9.-]", "")) * 100); }
@@ -80,12 +84,14 @@ public abstract class BasePage {
     }
 
     protected long calls() { return ((Number) ((JavascriptExecutor) driver).executeScript("return window.qalab.calls()")).longValue(); }
-
+   //pausa
     public void go(String path) { driver.get(Config.baseUrl() + path); pausa(); }
 
     @SuppressWarnings("unchecked")
     protected <T> T js(String script, Object... args) { return (T) ((JavascriptExecutor) driver).executeScript(script, args); }
-
+    
+    //--------------------------------------------------------------------
+    //metodo pausa  
     private void pausa() {
         try {
             Thread.sleep(1000); // 800 milisegundos (0.8 segundos)
@@ -93,4 +99,6 @@ public abstract class BasePage {
             Thread.currentThread().interrupt();
         }
     }
+    //--------------------------------------------------------------------
+
 }

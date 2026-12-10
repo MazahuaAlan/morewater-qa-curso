@@ -90,7 +90,7 @@ public class CareTest extends BaseTest {
             .isFalse();
     }
 
-    @Test(description = "Meta 3: Un horario ya agendado queda deshabilitado para ese medico")
+    @Test(description = "Meta 3: Un horario ya agendado queda deshabilitado")
     public void horarioYaAgendadoQuedaDeshabilitado() {
         prepararPerfil();
 
@@ -130,7 +130,7 @@ public class CareTest extends BaseTest {
             .abrirVistaDeMedico();
 
         assertThat(care.muestraAccesoProhibido())
-            .as("no debe mostrar el mensaje de acceso prohibido")
+            .as("no debe mostrar el mensaje de acceso prohibido (care-forbidden)")
             .isFalse();
     }
 
