@@ -20,7 +20,7 @@ public class PaginaDeConfirmacion extends BasePage {
         String texto = text("air-conf-passenger-0"); //Nombre Apellido · Asiento 1A
         String nombre = texto.split("·")[0].trim();     //corta en el punto y toma la primera parte
         String[] partes = nombre.split("\\s+");         //Separa en espacios 
-        return partes[partes.length - 1];                     //Toma la 
+        return partes[partes.length - 1];                     //Toma la ultima parte que es el apellido
     }
     //Ir a mis viajes. Cambia otra pantalla por eso regresa otra pagina.
     public PaginaDeViajes irAMisViajes() {

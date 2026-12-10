@@ -11,6 +11,7 @@
       <class name="dev.morewater.qalab.tests.BilleteraTests"/>
       <class name="dev.morewater.qalab.tests.PlataformaTest"/>
       <class name="dev.morewater.qalab.tests.CareTest"/>
+      <class name="dev.morewater.qalab.tests.AirPagoTest"/>
     </classes>
   </test>
 
