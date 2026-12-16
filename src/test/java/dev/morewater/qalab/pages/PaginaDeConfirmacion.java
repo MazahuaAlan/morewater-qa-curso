@@ -24,7 +24,7 @@ public class PaginaDeConfirmacion extends BasePage {
     }
     //Ir a mis viajes. Cambia otra pantalla por eso regresa otra pagina.
     public PaginaDeViajes irAMisViajes() {
-        click("air-conf-my-trips");
+        click("air-go-trips");
         return new PaginaDeViajes(driver);
     
    }

@@ -12,9 +12,9 @@ public class PaginaDeViajes extends BasePage {
     // Es privado porque solo lo usan estadoDe() y cancelar().
     private WebElement viaje(String codigo){
         //Espera a que la lista aparezca si no puede traer una lista vacia
-        visible("air-trip)");
+        visible("air-trips");
         //Recorre todos los renglones de las reservas uno por uno
-        for (WebElement viaje : driver.findElements(t("air-trip"))) {
+        for (WebElement viaje : driver.findElements(t("air-trips"))) {
             //lee el codigo dentro del renglon
             String codigoViaje = viaje.findElement(t("air-trip-code")).getText().trim();
             //Si es el codigo que se busca, regresa ese renglon y termina

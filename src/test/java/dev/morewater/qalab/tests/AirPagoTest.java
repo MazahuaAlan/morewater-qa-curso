@@ -1,21 +1,45 @@
 package dev.morewater.qalab.tests;
 
 import dev.morewater.qalab.pages.PaginaDePago;
+import dev.morewater.qalab.pages.PaginaDePasajeros;
+import dev.morewater.qalab.pages.PaginaDeResultados;
+
 import static org.testng.Assert.assertEquals;
 import org.testng.annotations.Test;
 import dev.morewater.qalab.pages.PaginaDeConfirmacion;
 import static org.testng.Assert.assertTrue;
 import static org.testng.Assert.assertNotNull;
+
+import dev.morewater.qalab.pages.PaginaDeAsientos;
+import dev.morewater.qalab.pages.PaginaDeBusquedaDeVuelos;
 import dev.morewater.qalab.pages.PaginaDeCheckin;
 
 public class AirPagoTest extends BaseTest {
     // Aqui inician todas las pruebas, se lleva el navegador a la pantalla de pago
     // Es temporal el go("/air/payment/") en lo que llega la parte de Angel
     private PaginaDePago llegarHastaElPago() {
-        PaginaDePago pago = new PaginaDePago(navegador); // Crea la pagina de pago
-        pago.go("/air/payment/");
-        return pago;
+        // 1. Busqueda de vuelos
+        PaginaDeBusquedaDeVuelos busqueda = new PaginaDeBusquedaDeVuelos(navegador).abrir();
+        busqueda.buscarVuelos("GDL", "MTY", "2026-12-30", "1");
+
+        // 2. Resultados: solo vuelos directos, y se elige el primero
+        PaginaDeResultados resultados = new PaginaDeResultados(navegador);
+        resultados.filtrarSoloDirectos();
+        PaginaDePasajeros pasajeros = resultados.seleccionarPrimerVuelo();
+
+        // 3. Datos del pasajero y de contacto
+        pasajeros
+                .completarDatosPasajero("Jonathan", "Morales", "1993-08-25", "DOC123456", "Sin maleta (solo mano)")
+                .completarContacto("jonathan.qa@ejemplo.com", "8112345678");
+
+        // 4. Asiento, y de ahi al pago
+        PaginaDeAsientos asientos = pasajeros.continuarAAsientos();
+        asientos.seleccionarAsientoPorCodigo("1D").continuarAlPago();
+
+        // 5. Ya estamos en la pantalla de pago: se entrega la pagina para usarla
+        return new PaginaDePago(navegador);
     }
+
 
     // META 4. El total es igual a la suma del desglose
     @Test
