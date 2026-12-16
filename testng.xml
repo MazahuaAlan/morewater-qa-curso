@@ -8,6 +8,7 @@
     <classes>
       <class name="dev.morewater.qalab.tests.HumoTest"/>
       <class name="dev.morewater.qalab.tests.AccesoTest"/>
+      <class name="dev.morewater.qalab.tests.AirFlujoTest"/>
     </classes>
   </test>
 
