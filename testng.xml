@@ -8,14 +8,11 @@
     <classes>
       <class name="dev.morewater.qalab.tests.HumoTest"/>
       <class name="dev.morewater.qalab.tests.AccesoTest"/>
-<<<<<<< HEAD
       <class name="dev.morewater.qalab.tests.BilleteraTests"/>
       <class name="dev.morewater.qalab.tests.PlataformaTest"/>
       <class name="dev.morewater.qalab.tests.CareTest"/>
       <class name="dev.morewater.qalab.tests.AirPagoTest"/>
-=======
       <class name="dev.morewater.qalab.tests.AirFlujoTest"/>
->>>>>>> origin/modulo/angel-martinez
     </classes>
   </test>
 
